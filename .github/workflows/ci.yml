@@ -126,7 +126,7 @@ jobs:
         shell: bash
         run: |
           host=$(rustc -vV | grep '^host:' | cut -d' ' -f2)
-          curl --proto '=https' --tlsv1.2 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
+          curl --proto '=https' --tlsv1.3 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
 
           if [[ "${{ runner.os }}" == "Windows" ]]
           then
@@ -142,7 +142,7 @@ jobs:
       - name: Prepare test resources
         shell: bash
         run: |
-          curl -sSfLO "https://github.com/Ortham/testing-plugins/archive/${{ env.TESTING_PLUGINS_VERSION }}.zip"
+          curl --proto '=https' --tlsv1.3 -sSfLO "https://github.com/Ortham/testing-plugins/archive/${{ env.TESTING_PLUGINS_VERSION }}.zip"
           sha256sum -c <<< "${{ env.TESTING_PLUGINS_HASH }} ${{ env.TESTING_PLUGINS_VERSION }}.zip"
           7z x "${{ env.TESTING_PLUGINS_VERSION }}.zip"
           mv "testing-plugins-${{ env.TESTING_PLUGINS_VERSION }}" testing-plugins
