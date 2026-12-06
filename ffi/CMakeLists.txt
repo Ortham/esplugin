@@ -13,7 +13,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 if(MSVC)
-    target_link_libraries(ffi_cpp_tests PRIVATE ws2_32 Userenv bcrypt ntdll)
+    target_link_libraries(ffi_cpp_tests PRIVATE ws2_32 Userenv bcrypt ntdll synchronization)
 endif()
 
 enable_testing()
