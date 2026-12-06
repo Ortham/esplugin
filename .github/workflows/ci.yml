@@ -99,7 +99,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     env:
-      CARGO_LLVM_COV_VERSION: v0.6.19
+      CARGO_LLVM_COV_VERSION: v0.9.3
       TESTING_PLUGINS_VERSION: "1.6.2"
       TESTING_PLUGINS_HASH: 01f7c8ae31e6527f0a1c1155d73653cf3af80a6af1e636ec0b33d7130e68182e
 
@@ -130,9 +130,9 @@ jobs:
 
           if [[ "${{ runner.os }}" == "Windows" ]]
           then
-            EXPECTED_HASH=dcf8e75e10b07f8348c900a600e429585cccaf4239533b7247a76c7ceaca0b3f
+            EXPECTED_HASH=de4664a95d636e77d449c187a2a43513456a95d344d5055d65d10f4ef9a729b9
           else
-            EXPECTED_HASH=aa53c5963beb832f8ea04fea8dcbcece55a99e0c31a8d1e8d514d59ed5942160
+            EXPECTED_HASH=101c2f4e78b964ee777cec857550d8d55d317547d9b7cc9aaff2245bd2046e17
           fi
 
           sha256sum -c <<< "$EXPECTED_HASH cargo-llvm-cov-$host.tar.gz"
